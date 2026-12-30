@@ -38,6 +38,7 @@ def land(con, source_dir: Path, processed_events: Path | None):
     if processed_events is not None:
         files["processed_events"] = processed_events
 
+    raw_events = 0
     for source, path in files.items():
         reader = _rows(path, source)
         offset = 0
@@ -53,5 +54,9 @@ def land(con, source_dir: Path, processed_events: Path | None):
             """, [source])
             con.unregister("incoming")
             offset += len(chunk)
+        if source == "stream_events":
+            raw_events = offset
+        if source == "processed_events" and raw_events and not offset:
+            raise ValueError("Empty processed feed cannot replace a nonempty raw stream")
         if not offset and source == "trips":
             raise ValueError("Empty trips file cannot publish revenue")

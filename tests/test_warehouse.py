@@ -166,3 +166,94 @@ def test_contract_failure_is_audited(files):
     with pytest.raises(ValueError, match="missing columns"):
         load(files)
     assert query(files, "SELECT status FROM raw.processing_runs") == [("FAILED",)]
+
+
+def test_equal_time_stream_cannot_replace_csv_across_batches(files):
+    assert load(files)["status"] == "PUBLISHED"
+    path = files / "payments.csv"
+    path.write_text(path.read_text().splitlines()[0] + "\n")
+    payment = next(e for e in events(files) if e["event_type"] == "PAYMENT")
+    payment["event_id"] = "EVT999998"
+    payment["payload"].update(payment_status="FAILED", amount="0.00")
+    save_events(files, [payment])
+    result = load(files)
+    assert result["status"] == "PUBLISHED"
+    assert result["captured_total"] == Decimal("800.50")
+    assert query(files, "SELECT DISTINCT source FROM refined.payments") == [("payments",)]
+
+
+def test_distinct_stream_events_cannot_repeat_a_capture(files):
+    rows = events(files)
+    payment = next(e for e in rows if e["event_type"] == "PAYMENT")
+    save_events(files, rows + [dict(payment, event_id="EVT999998")])
+    result = load(files, Policy(allowed_mismatches=1954))
+    assert (result["status"], result["duplicate_payments"]) == ("BLOCKED", 1)
+    assert query(files, "SELECT sum(duplicate_count) FROM mart.reconciliation") == [(1,)]
+    assert query(files, "SELECT count(*) FROM mart.revenue") == [(0,)]
+
+
+def test_stream_payment_progression_is_not_a_duplicate(files):
+    rows = events(files)
+    payment = next(e for e in rows if e["event_type"] == "PAYMENT")
+    pending = dict(payment, event_id="EVT999998", event_time="2026-12-29T10:00:00Z",
+                   payload=dict(payment["payload"], payment_status="PENDING"))
+    save_events(files, rows + [pending])
+    result = load(files)
+    assert (result["status"], result["duplicate_payments"]) == ("PUBLISHED", 0)
+
+
+def test_conflicting_trip_records_block_both_orders(files):
+    path = files / "trips.csv"
+    clean = path.read_text()
+    first = clean.splitlines()[1]
+    changed = first.replace("120.50", "130.50")
+    assert changed != first
+    for a, b in ((changed, first), (first, changed)):
+        path.write_text(clean.replace(first, a) + b + "\n")
+        assert load(files, Policy(allowed_mismatches=1954))["status"] == "BLOCKED"
+        assert query(files, "SELECT count(*) FROM mart.revenue") == [(0,)]
+
+
+@pytest.mark.parametrize("source", ["payments", "stream_events"])
+def test_orphan_payment_recovers_when_booking_arrives_without_resend(files, source):
+    trips = files / "trips.csv"
+    csv = files / "payments.csv"
+    original = trips.read_text()
+    trips.write_text("".join(r for r in original.splitlines(True) if "TRIP000001" not in r))
+    if source == "payments":
+        save_events(files, [e for e in events(files) if e["event_type"] != "PAYMENT"])
+    else:
+        csv.write_text(csv.read_text().splitlines()[0] + "\n")
+    result = load(files)
+    assert (result["status"], result["orphan"]) == ("BLOCKED", 1)
+    trips.write_text(original)
+    csv.write_text(csv.read_text().splitlines()[0] + "\n")
+    save_events(files, [])
+    result = load(files, Policy(retain_raw_runs=1))
+    assert (result["status"], result["reconciled"], result["captured_total"]) == (
+        "PUBLISHED", 6, Decimal("800.50"))
+    assert query(files, "SELECT count(*) FROM raw.pending_payments") == [(0,)]
+    assert query(files, "SELECT count(DISTINCT run_id) FROM raw.arrivals") == [(1,)]
+    assert query(files, "SELECT count(*) FROM raw.processing_runs") == [(2,)]
+
+
+def test_empty_processed_feed_fails_with_audit(files):
+    feed = files / "processed_events.jsonl"
+    feed.touch()
+    with pytest.raises(ValueError, match="Empty processed feed"):
+        load(files, processed_events=feed)
+    assert query(files, "SELECT status FROM raw.processing_runs") == [("FAILED",)]
+
+
+def test_only_reviewed_single_selects_can_create_views(files, monkeypatch):
+    import shutil
+    from warehouse import pipeline
+    sql = files / "sql"
+    shutil.copytree(pipeline.SQL, sql)
+    monkeypatch.setattr(pipeline, "SQL", sql)
+    (sql / "analytics/11_unknown.sql").write_text("unexpected file")
+    assert load(files)["status"] == "PUBLISHED"
+    (sql / "analytics/01_demand.sql").write_text("SELECT 1; SELECT 2")
+    with pytest.raises(ValueError, match="one SELECT"):
+        load(files)
+    assert query(files, "SELECT count(*) FROM mart.revenue") == [(3,)]

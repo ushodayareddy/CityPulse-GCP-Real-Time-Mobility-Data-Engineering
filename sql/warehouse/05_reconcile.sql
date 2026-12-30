@@ -13,7 +13,7 @@ WITH totals AS (
            count(*) FILTER (WHERE capture_no>1) AS duplicate_refs
     FROM captures GROUP BY trip_id
 ), duplicates AS (
-    SELECT field(i.j,'trip_id') AS trip_id, count(*) AS repeated_ids
+    SELECT coalesce(field(i.j,'trip_id'),field(i.j->'payload','trip_id')) AS trip_id, count(*) AS repeated_ids
     FROM raw.rejected_events r JOIN input i USING (run_id,source,row_no)
     WHERE reason='DUPLICATE_PAYMENT' GROUP BY 1
 )

@@ -72,3 +72,70 @@ FROM (
            END AS resolution_minutes
     FROM input WHERE source='service_incidents'
 );
+
+CREATE TEMP TABLE ranked_vehicles AS
+SELECT *, row_number() OVER (PARTITION BY vehicle_id ORDER BY reason IS NOT NULL, row_no) AS rn
+FROM st_vehicles;
+
+INSERT INTO raw.rejected_events (run_id,source,row_no,business_key,reason,severity)
+SELECT run_id,source,row_no,vehicle_id,coalesce(reason,'DUPLICATE_ID'),
+       'WARNING'
+FROM ranked_vehicles WHERE reason IS NOT NULL OR rn>1;
+
+CREATE TEMP TABLE incoming_vehicles AS
+SELECT * EXCLUDE(reason,rn) FROM ranked_vehicles WHERE reason IS NULL AND rn=1;
+CREATE TABLE IF NOT EXISTS refined.vehicles AS FROM incoming_vehicles LIMIT 0;
+MERGE INTO refined.vehicles t USING incoming_vehicles s ON t.vehicle_id=s.vehicle_id
+WHEN MATCHED THEN UPDATE BY NAME
+WHEN NOT MATCHED THEN INSERT BY NAME;
+
+CREATE TEMP TABLE ranked_drivers AS
+SELECT *, row_number() OVER (PARTITION BY driver_id ORDER BY reason IS NOT NULL, row_no) AS rn
+FROM st_drivers;
+
+INSERT INTO raw.rejected_events (run_id,source,row_no,business_key,reason,severity)
+SELECT run_id,source,row_no,driver_id,coalesce(reason,'DUPLICATE_ID'),
+       'WARNING'
+FROM ranked_drivers WHERE reason IS NOT NULL OR rn>1;
+
+CREATE TEMP TABLE incoming_drivers AS
+SELECT * EXCLUDE(reason,rn) FROM ranked_drivers WHERE reason IS NULL AND rn=1;
+CREATE TABLE IF NOT EXISTS refined.drivers AS FROM incoming_drivers LIMIT 0;
+MERGE INTO refined.drivers t USING incoming_drivers s ON t.driver_id=s.driver_id
+WHEN MATCHED THEN UPDATE BY NAME
+WHEN NOT MATCHED THEN INSERT BY NAME;
+
+CREATE TEMP TABLE ranked_service_incidents AS
+SELECT *, row_number() OVER (PARTITION BY incident_id ORDER BY reason IS NOT NULL, row_no) AS rn
+FROM st_service_incidents;
+
+INSERT INTO raw.rejected_events (run_id,source,row_no,business_key,reason,severity)
+SELECT run_id,source,row_no,incident_id,coalesce(reason,'DUPLICATE_ID'),
+       'WARNING'
+FROM ranked_service_incidents WHERE reason IS NOT NULL OR rn>1;
+
+CREATE TEMP TABLE incoming_service_incidents AS
+SELECT * EXCLUDE(reason,rn) FROM ranked_service_incidents WHERE reason IS NULL AND rn=1;
+CREATE TABLE IF NOT EXISTS refined.service_incidents AS FROM incoming_service_incidents LIMIT 0;
+MERGE INTO refined.service_incidents t USING incoming_service_incidents s ON t.incident_id=s.incident_id
+WHEN MATCHED THEN UPDATE BY NAME
+WHEN NOT MATCHED THEN INSERT BY NAME;
+
+CREATE TEMP TABLE ranked_bookings AS
+SELECT *, row_number() OVER (PARTITION BY trip_id ORDER BY reason IS NOT NULL, row_no) AS rn, count(DISTINCT (booking_id,rider_id,driver_id,vehicle_id,pickup_zone,drop_zone,
+           booking_time,trip_start_time,trip_end_time,trip_status,expected_fare,booking_channel))
+           FILTER (WHERE reason IS NULL) OVER (PARTITION BY trip_id) AS variants
+FROM st_bookings;
+
+INSERT INTO raw.rejected_events (run_id,source,row_no,business_key,reason,severity)
+SELECT run_id,source,row_no,trip_id,coalesce(reason,'DUPLICATE_ID'),
+       CASE WHEN reason IS NOT NULL OR variants>1 THEN 'CRITICAL' ELSE 'WARNING' END
+FROM ranked_bookings WHERE reason IS NOT NULL OR rn>1;
+
+CREATE TEMP TABLE incoming_bookings AS
+SELECT * EXCLUDE(reason,rn,variants) FROM ranked_bookings WHERE reason IS NULL AND rn=1 AND variants=1;
+CREATE TABLE IF NOT EXISTS refined.bookings AS FROM incoming_bookings LIMIT 0;
+MERGE INTO refined.bookings t USING incoming_bookings s ON t.trip_id=s.trip_id
+WHEN MATCHED AND coalesce(s.trip_end_time,s.trip_start_time,s.booking_time)
+                    >= coalesce(t.trip_end_time,t.trip_start_time,t.booking_time) THEN UPDATE BY NAME
+WHEN NOT MATCHED THEN INSERT BY NAME;

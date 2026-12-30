@@ -14,7 +14,7 @@ GitHub [@shreya4018](https://github.com/shreya4018) · [Individual branch](https
 
 ## Verification summary
 
-All 12 automated tests passed. I tested the dashboard with both databases. The recovery fixture showed 8 bookings and 800.50 in trusted revenue. The team run showed 25,000 bookings, 22,500 completions and an 8.5-minute mean pickup wait. Its Payments view kept the diagnostics available while the revenue gate was closed.
+All 28 automated tests passed after review. See the [regression results](../Evidence/Shreya/02_tests.txt) and [full-data retest](../Evidence/Shreya/06_review.txt). I tested the dashboard with both databases. The recovery fixture showed 8 bookings and 800.50 in trusted revenue. The team run showed 25,000 bookings, 22,500 completions and an 8.5-minute mean pickup wait. Its Payments view kept the diagnostics available while the revenue gate was closed.
 
 ## Results
 
@@ -54,10 +54,10 @@ Use Python 3.11 at the repository root. The demo uses a dedicated database and d
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest -q tests/test_warehouse.py tests/test_analytics.py tests/test_dashboard.py
+python -m pytest -q
 python -m tests.warehouse_demo
 python -m tests.warehouse_demo --scale
-CITYPULSE_DB=data/refined/shreya_demo.duckdb python -m streamlit run dashboard/app.py
+CITYPULSE_DB=data/refined/shreya_demo.duckdb python -m streamlit run dashboard/app.py --server.address 127.0.0.1
 ```
 
 ## Video walkthrough

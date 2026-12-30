@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 from tests.warehouse_fixtures import write_fixture
-from warehouse.pipeline import run, Policy, SQL
+from warehouse.pipeline import run, Policy, SQL, ANALYTICS
+from warehouse.storage import prepare_directory
 
 POLICY = Policy(("SUCCESS",), 120, "timestamp")
 DEMO = SQL.parent / "data/refined/shreya_demo.duckdb"
@@ -71,11 +72,11 @@ def scale_test(source, db):
         con.execute("SET TimeZone='UTC'")
         for table, expected in (("trips", 25000), ("gps_events", 56250),
                                 ("payments", 18750), ("stream_events", 190625)):
-            count = con.execute(f"SELECT count(*) FROM refined.{table}").fetchone()[0]
+            count = con.table("refined." + table).aggregate("count(*)").fetchall()[0][0]
             print("refined." + table, count)
             assert count == expected
-        for path in sorted((SQL / "analytics").glob("*.sql")):
-            print(path.stem, len(con.execute(f"FROM mart.q{path.stem}").fetchall()), "rows")
+        for name in ANALYTICS:
+            print(name, len(con.table("mart.q" + name).fetchall()), "rows")
         assert summary["status"] == "PUBLISHED"
         revenue = con.execute("SELECT sum(net_revenue) FROM mart.revenue").fetchone()[0]
         assert revenue == summary["source_amount"] == summary["expected_total"] == Decimal("2501562.50")
@@ -86,11 +87,11 @@ def export_queries(db, directory):
     directory.mkdir(parents=True, exist_ok=True)
     with duckdb.connect(str(db), read_only=True) as con:
         con.execute("SET TimeZone='UTC'")
-        for path in sorted((SQL / "analytics").glob("*.sql")):
-            result = con.execute(f"FROM mart.q{path.stem}")
-            with (directory / f"{path.stem}.csv").open("w", newline="") as handle:
+        for name in ANALYTICS:
+            result = con.table("mart.q" + name)
+            with (directory / f"{name}.csv").open("w", newline="") as handle:
                 writer = csv.writer(handle, lineterminator="\n")
-                writer.writerow(col[0] for col in result.description)
+                writer.writerow(result.columns)
                 writer.writerows(result.fetchall())
 
 
@@ -101,7 +102,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     print("CityPulse | Shreya | isolated synthetic fixtures | Python", platform.python_version(),
           "| DuckDB", duckdb.__version__)
-    DEMO.parent.mkdir(parents=True, exist_ok=True)
+    prepare_directory(DEMO.parent)
     with TemporaryDirectory(dir=DEMO.parent) as scratch:
         folder = Path(scratch)
         database = folder / "demo.duckdb"

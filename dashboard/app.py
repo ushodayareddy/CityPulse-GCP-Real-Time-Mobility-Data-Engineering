@@ -1,4 +1,4 @@
-"""Run from the repository root with streamlit run dashboard/app.py."""
+"""Run from the repository root with streamlit run dashboard/app.py --server.address 127.0.0.1."""
 
 import os
 from pathlib import Path
@@ -126,11 +126,14 @@ def quality(db, runs):
 def explorer(db, published):
     name = st.selectbox("Analytical query", list(QUERIES),
                         format_func=lambda key: f"{key[:2]} · {QUERIES[key]}")
+    if name not in QUERIES:
+        st.error("Unknown analytical query.")
+        return
     if name == "06_revenue" and not published:
         st.info("The latest run has no trusted revenue release.")
     else:
         # The view name is selected exclusively from the fixed query catalogue above.
-        rows = db.sql(f"SELECT * FROM mart.q{name}").df()
+        rows = db.table(f"mart.q{name}").df()
         st.caption(f"{len(rows):,} rows  ·  mart.q{name}")
         st.dataframe(rows, hide_index=True)
     with st.expander("View SQL"):
@@ -183,6 +186,13 @@ st.html("""
   <small>Local BigQuery simulation &nbsp; / &nbsp; DuckDB &nbsp; / &nbsp; UTC</small>
 </div>
 """)
+# This local simulation has no network identity provider. Fail closed before
+# opening DuckDB if the operator has not bound the listener to loopback.
+# Never use a browser-supplied Host or forwarded header as authorization.
+if st.get_option("server.address") not in ("127.0.0.1", "::1"):
+    st.error("Local access only. Restart Streamlit with --server.address 127.0.0.1.")
+    st.stop()
+
 if not DB.is_file():
     st.info("Run the warehouse first or set CITYPULSE_DB to an existing DuckDB file.")
 else:
@@ -190,6 +200,5 @@ else:
         # Release the read lock after each refresh so the next pipeline run can write.
         with duckdb.connect(str(DB), read_only=True) as connection:
             dashboard(connection)
-    except duckdb.Error as exc:
+    except duckdb.Error:
         st.error("Warehouse unavailable. Check that the pipeline has finished, then refresh.")
-        st.code(str(exc))
