@@ -14,8 +14,6 @@ CREATE TEMP MACRO payment_error(p) AS
          WHEN money(field(p,'amount')) IS NULL THEN 'INVALID_AMOUNT'
          WHEN try_cast(field(p,'payment_time') AS TIMESTAMPTZ) IS NULL THEN 'INVALID_PAYMENT_TIME'
          WHEN field(p,'payment_status') IS NULL THEN 'MISSING_PAYMENT_STATUS'
-         WHEN NOT EXISTS (SELECT 1 FROM refined.bookings b WHERE b.trip_id=field(p,'trip_id'))
-              THEN 'ORPHAN_PAYMENT'
     END;
 
 CREATE TEMP TABLE st_stream_events AS
@@ -48,3 +46,20 @@ FROM (
            field(payload,'trip_id') AS trip_id, field(payload,'trip_status') AS trip_status
     FROM input WHERE source IN ('stream_events','processed_events')
 );
+
+CREATE TEMP TABLE ranked_stream_events AS
+SELECT *, row_number() OVER (PARTITION BY event_id ORDER BY reason IS NOT NULL, row_no) AS rn
+FROM st_stream_events;
+
+INSERT INTO raw.rejected_events (run_id,source,row_no,business_key,reason,severity)
+SELECT run_id,source,row_no,event_id,coalesce(reason,'DUPLICATE_ID'),
+       CASE WHEN reason IS NOT NULL AND event_type IN ('TRIP_STATUS','PAYMENT')
+            THEN 'CRITICAL' ELSE 'WARNING' END
+FROM ranked_stream_events WHERE reason IS NOT NULL OR rn>1;
+
+CREATE TEMP TABLE incoming_stream_events AS
+SELECT * EXCLUDE(reason,rn) FROM ranked_stream_events WHERE reason IS NULL AND rn=1;
+CREATE TABLE IF NOT EXISTS refined.stream_events AS FROM incoming_stream_events LIMIT 0;
+MERGE INTO refined.stream_events t USING incoming_stream_events s ON t.event_id=s.event_id
+WHEN MATCHED AND s.source='processed_events' AND t.source<>'processed_events' THEN UPDATE BY NAME
+WHEN NOT MATCHED THEN INSERT BY NAME;
