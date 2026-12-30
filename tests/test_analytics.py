@@ -1,9 +1,7 @@
 """Mission F edge cases using isolated DuckDB tables."""
-from pathlib import Path
-
 import duckdb
 
-QUERIES = Path(__file__).resolve().parents[1] / "sql" / "analytics"
+from warehouse.pipeline import ANALYTICS, _analytics
 
 
 def test_analytics():
@@ -37,13 +35,11 @@ def test_analytics():
                 AS i(trip_id, severity, resolution_minutes);
             CREATE TABLE mart.revenue AS SELECT DATE '2026-12-30' AS day, 'North' AS service_zone,
                 2 AS paid_trips, 0 AS unpaid_trips, 0 AS partial_trips, 0 AS overpaid_trips,
-                100 AS expected_fare, 100 AS net_revenue;
+                125 AS expected_fare, 100 AS net_revenue;
             CREATE TABLE mart.quality_scorecard AS SELECT * FROM (VALUES (1), (2)) q(started_at);
         """)
-        rows = {
-            int(path.name[:2]): db.execute(path.read_text()).fetchall()
-            for path in QUERIES.glob("*.sql")
-        }
+        _analytics(db)
+        rows = {int(name[:2]): db.table("mart.q" + name).fetchall() for name in ANALYTICS}
         assert rows[1][0][0].strftime("%H:%M") == "23:55"
         assert rows[1][0][1:] == ("North", 4, 2, 2)
         assert rows[2] == [("North", 2.5, 5.5, 2, 2)]
@@ -52,7 +48,7 @@ def test_analytics():
         assert [row[-1] for row in rows[3]] == [40, 70]
         assert [row[2:] for row in rows[4]] == [("ARRIVED", 4, 1, 25), ("BOOKED", 4, 1, 25)]
         assert rows[5][0][1:] == ("D1", 4, 2, 11)
-        assert rows[6][0][-1] == 100
+        assert db.execute("SELECT expected_fare, net_revenue FROM mart.q06_revenue").fetchone() == (125, 100)
         assert rows[7][0][1:5] == (False, 4, 45, 60)
         assert rows[8] == [("North", "HIGH", 2, 1, 5)]
         assert rows[9][0][2:] == (4, 1, 3)
