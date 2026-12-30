@@ -1,0 +1,25 @@
+====================================================================
+CITYPULSE - CLOUD MONITORING ALERT SIMULATION
+CONTROLLED FAILURE INJECTION
+====================================================================
+ALERT NAME                       SEVERITY     VALUE      STATUS
+--------------------------------------------------------------------
+HIGH_EVENT_LATENCY               WARNING      540        DETECTED
+LATE_EVENTS_DETECTED             WARNING      1          DETECTED
+HIGH_MESSAGE_BACKLOG             CRITICAL     250        DETECTED
+INVALID_TRIP_LIFECYCLE           CRITICAL     2          DETECTED
+DEAD_LETTER_MESSAGES             WARNING      3          DETECTED
+STALE_DATA                       CRITICAL     1800       DETECTED
+PIPELINE_FAILURE                 CRITICAL     1          DETECTED
+--------------------------------------------------------------------
+Total Alerts Generated    : 7
+Critical Alerts           : 4
+Warning Alerts            : 3
+Alerts After Recovery     : 0
+====================================================================
+Alert Detection           : PASSED
+Severity Classification   : PASSED
+Recovery Rule Validation  : PASSED
+====================================================================
+ALL 7 ALERT RULES VALIDATED SUCCESSFULLY
+====================================================================
