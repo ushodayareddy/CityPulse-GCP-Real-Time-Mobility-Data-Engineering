@@ -17,7 +17,29 @@ The small fixture has eight bookings, two cancellations and six paid trips. Expe
 
 The scale run loaded 25,000 trips, 56,250 GPS records, 18,750 payments and 190,625 stream envelopes. Revenue and expected fares both reached **2,501,562.50**. The fixture repeats a deterministic eight-trip scenario to test volume. Its distributions are synthetic.
 
-I also ran Ushodaya's producer and consumer functions with 61 fixture events in an isolated directory. The warehouse loaded all 61 processed envelopes, flagged the late GPS event and reconciled six payments. Testing with the team's final generated files is a separate integration step.
+I also ran Ushodaya's producer and consumer functions with 61 fixture events in an isolated directory. The warehouse loaded all 61 processed envelopes, flagged the late GPS event and reconciled six payments. I then checked the [full team dataset](../Evidence/Shreya/05_team_integration.txt) separately. All seven SHA-256 checksums matched and 210,272 consumer events loaded. The SQL warehouse agreed with Mission D on all 25,000 lifecycles, including 22,500 completed and 2,500 cancelled trips.
+
+### Team reconciliation
+
+| Completed trips | Count |
+|---|---:|
+| Paid | 20,546 |
+| Unpaid | 978 |
+| Partially paid | 581 |
+| Overpaid | 395 |
+
+The independent reference and the warehouse agree on ₹8,193,932.46 in completed fares and ₹7,736,870.72 in collections. The net balance is ₹457,061.74. The source intentionally includes 1,954 discrepancies. The strict run withheld revenue, with zero duplicate or orphan payments. The screenshots and ten CSV exports show the separate recovery fixture.
+
+To repeat this check after the team modules and inputs are available together, use a fresh working directory with an empty consumer checkpoint. Feed the team's JSON Lines to the producer, then run the consumer, windows, lifecycle and warehouse. The strict gate returns exit code 2 for this batch. The verification command checks the amounts and confirms that the blocked run published no rows.
+
+```sh
+python -c 'import json; from streaming.producer import publish_events, SOURCE; print(publish_events(json.loads(line) for line in SOURCE.open(encoding="utf-8")))'
+python -m streaming.consumer
+python -m streaming.event_windows
+python -m processing.trip_lifecycle
+python -m warehouse.pipeline --batch-id full-consumer-run --processed-events data/streaming/processed/processed_events.jsonl
+python -m tests.verify_team_handoff
+```
 
 ## Reproduce the demonstration
 
