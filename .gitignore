@@ -221,3 +221,40 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CityPulse Project
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.pytest_cache/
+.idea/
+.vscode/
+
+# Local databases
+*.duckdb
+*.duckdb.wal
+
+# Credentials
+credentials.json
+service-account*.json
+*.pem
+*.key
+
+# Generated datasets
+data/source/*
+data/raw/*
+data/refined/*
+data/curated/*
+data/quarantine/*
+
+# Preserve folder structure
+!data/source/.gitkeep
+!data/raw/.gitkeep
+!data/refined/.gitkeep
+!data/curated/.gitkeep
+!data/quarantine/.gitkeep
+
