@@ -1,0 +1,18 @@
+==========================================================
+CITYPULSE - GCP REAL-TIME MOBILITY PLATFORM
+MISSION B - PUB/SUB CONSUMER SIMULATION
+==========================================================
+Messages Received      : 16
+New Events Accepted    : 0
+Trip Status Events     : 0
+GPS Events             : 0
+Payment Events         : 0
+Duplicates Skipped     : 16
+Dead Letter Messages   : 0
+Retry Attempts         : 0
+Acknowledged Messages  : 16
+Total Stored Events    : 16
+----------------------------------------------------------
+Message Accounting     : PASSED
+Consumer Execution     : SUCCESS
+==========================================================

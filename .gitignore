@@ -258,3 +258,6 @@ data/quarantine/*
 !data/curated/.gitkeep
 !data/quarantine/.gitkeep
 
+
+# Generated streaming messages
+data/streaming/
