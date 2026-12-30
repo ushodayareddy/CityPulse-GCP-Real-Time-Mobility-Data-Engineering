@@ -1,0 +1,8 @@
+{
+  "simulation_only": true,
+  "roles": {
+    "ingestion": {"raw":["create","read"],"quarantine":["create","read"],"curated":["create","read"],"dead_letter":["create","read"],"audit":["create","read"]},
+    "processing": {"raw":["read"],"curated":["read"],"quarantine":["read","create"],"dead_letter":["read","create"],"refined":["read","create","update"],"audit":["read","create"]},
+    "analytics": {"approved_mart":["read"]}
+  }
+}

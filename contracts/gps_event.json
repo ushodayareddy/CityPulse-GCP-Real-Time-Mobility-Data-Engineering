@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "serialization": "JSON Lines",
+  "required": ["event_id", "trip_id", "vehicle_id", "event_time", "latitude", "longitude", "speed_kmph", "heading", "device_id", "schema_version"],
+  "types": {"event_id":"EVT + 6 digits","trip_id":"TRIP + 6 digits","vehicle_id":"VEH + 6 digits","event_time":"utc_timestamp","latitude":"number","longitude":"number","speed_kmph":"number","heading":"number","device_id":"identifier","schema_version":"string"},
+  "ranges": {"latitude":[-90,90],"longitude":[-180,180],"speed_kmph":[0,180],"heading":[0,360]},
+  "heading_upper_exclusive":true
+}

@@ -1,0 +1,41 @@
+{
+  "seed": 909,
+  "synthetic": true,
+  "datasets": {
+    "trips.csv": {
+      "records": 25000,
+      "bytes": 3628097,
+      "sha256": "4a5aefd09c3f0fda9d85013475d469c19c68ce567404356bdc9d62afcdc42972"
+    },
+    "gps_events.json": {
+      "records": 67500,
+      "bytes": 16082343,
+      "sha256": "ec0b1b54cbfbe167afd6e82339957ed87521d2f5837a3e89a50c256e93e2fee3"
+    },
+    "payments.csv": {
+      "records": 21522,
+      "bytes": 1541954,
+      "sha256": "e18fabc18ca3fb40b2a16b23630ace4d90ff27977d9fa933cfc134e89bd831b4"
+    },
+    "vehicles.csv": {
+      "records": 500,
+      "bytes": 13724,
+      "sha256": "b257228b7936c19d744494ca31954697ef035fe1f3ad14d56ea764376e384a83"
+    },
+    "drivers.csv": {
+      "records": 750,
+      "bytes": 23544,
+      "sha256": "fbd085952998cc7c7e08ec0cae6931e0e2827715dd4362db44e2e9784afa2d6d"
+    },
+    "service_incidents.csv": {
+      "records": 3125,
+      "bytes": 241775,
+      "sha256": "6cfa078b43a13f0b6980a84b1f016583b3de1afddd2aefb0480414c4d024ec3e"
+    },
+    "stream_events.json": {
+      "records": 210272,
+      "bytes": 84685352,
+      "sha256": "b287ce9fd64b1510bad8f6c510f08f4fd1d92d022ccc4fd3d24b5060a8277ea4"
+    }
+  }
+}

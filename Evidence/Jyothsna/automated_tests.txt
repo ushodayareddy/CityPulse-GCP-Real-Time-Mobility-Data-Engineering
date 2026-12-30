@@ -1,0 +1,45 @@
+test_deterministic (test_citypulse_jyothsna.CityPulseTests.test_deterministic) ... ok
+test_gps_envelope (test_citypulse_jyothsna.CityPulseTests.test_gps_envelope) ... ok
+test_gps_ranges (test_citypulse_jyothsna.CityPulseTests.test_gps_ranges) ... ok
+test_gps_valid (test_citypulse_jyothsna.CityPulseTests.test_gps_valid) ... ok
+test_iam_boundary (test_citypulse_jyothsna.CityPulseTests.test_iam_boundary) ... ok
+test_immutable_conflict (test_citypulse_jyothsna.CityPulseTests.test_immutable_conflict) ... ok
+test_ingestion_and_replay (test_citypulse_jyothsna.CityPulseTests.test_ingestion_and_replay) ... ok
+test_invalid_types (test_citypulse_jyothsna.CityPulseTests.test_invalid_types) ... ok
+test_lifecycle_contract (test_citypulse_jyothsna.CityPulseTests.test_lifecycle_contract) ... ok
+test_malformed_file (test_citypulse_jyothsna.CityPulseTests.test_malformed_file) ... ok
+test_missing_field (test_citypulse_jyothsna.CityPulseTests.test_missing_field) ... ok
+test_partition_cost (test_citypulse_jyothsna.CityPulseTests.test_partition_cost) ... ok
+test_poison_mixed (test_citypulse_jyothsna.CityPulseTests.test_poison_mixed) ... ok
+test_tampered_curated (test_citypulse_jyothsna.CityPulseTests.test_tampered_curated) ... ok
+test_team_contract (test_citypulse_jyothsna.CityPulseTests.test_team_contract) ... ok
+test_unsupported_type (test_citypulse_jyothsna.CityPulseTests.test_unsupported_type) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.984s
+
+OK
+PROCESSED                  gps_events.json          accepted=1 rejected=0
+PROCESSED                  trips.csv                accepted=120 rejected=0
+PROCESSED                  payments.csv             accepted=103 rejected=0
+PROCESSED                  vehicles.csv             accepted=500 rejected=0
+PROCESSED                  drivers.csv              accepted=750 rejected=0
+PROCESSED                  service_incidents.csv    accepted=15 rejected=0
+PROCESSED                  gps_events.json          accepted=324 rejected=0
+PROCESSED                  stream_events.json       accepted=1,009 rejected=0
+SKIP trips.csv – committed checksum matches
+SKIP payments.csv – committed checksum matches
+SKIP vehicles.csv – committed checksum matches
+SKIP drivers.csv – committed checksum matches
+SKIP service_incidents.csv – committed checksum matches
+SKIP gps_events.json – committed checksum matches
+SKIP stream_events.json – committed checksum matches
+PROCESSED_WITH_REJECTIONS  stream_events.json       accepted=1 rejected=1
+PROCESSED_WITH_REJECTIONS  gps_events.json          accepted=1 rejected=1
+PROCESSED                  trips.csv                accepted=120 rejected=0
+PROCESSED                  payments.csv             accepted=103 rejected=0
+PROCESSED                  vehicles.csv             accepted=500 rejected=0
+PROCESSED                  drivers.csv              accepted=750 rejected=0
+PROCESSED                  service_incidents.csv    accepted=15 rejected=0
+PROCESSED                  gps_events.json          accepted=324 rejected=0
+PROCESSED                  stream_events.json       accepted=1,009 rejected=0

@@ -1,0 +1,185 @@
+[
+  {
+    "source": "trips.csv",
+    "object_id": "raw/source=trips/ingestion_date=2026-12-30/batch_id=day09_aligned/trips.csv",
+    "sha256": "4a5aefd09c3f0fda9d85013475d469c19c68ce567404356bdc9d62afcdc42972",
+    "bytes": 3628097,
+    "ingestion_date": "2026-12-30",
+    "batch_id": "day09_aligned",
+    "ingested_at": "2026-12-30T06:59:12+00:00",
+    "state": "PROCESSED",
+    "source_rows": 25000,
+    "accepted_records": 25000,
+    "rejected_records": 0,
+    "rejected_objects": 0,
+    "artifacts": [
+      {
+        "path": "curated/source=trips/ingestion_date=2026-12-30/batch_id=day09_aligned/trips.csv",
+        "sha256": "4a5aefd09c3f0fda9d85013475d469c19c68ce567404356bdc9d62afcdc42972"
+      },
+      {
+        "path": "quarantine/source=trips/ingestion_date=2026-12-30/batch_id=day09_aligned/rejected.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ],
+    "replay": "SKIPPED_ALREADY_PROCESSED"
+  },
+  {
+    "source": "payments.csv",
+    "object_id": "raw/source=payments/ingestion_date=2026-12-30/batch_id=day09_aligned/payments.csv",
+    "sha256": "e18fabc18ca3fb40b2a16b23630ace4d90ff27977d9fa933cfc134e89bd831b4",
+    "bytes": 1541954,
+    "ingestion_date": "2026-12-30",
+    "batch_id": "day09_aligned",
+    "ingested_at": "2026-12-30T06:59:13+00:00",
+    "state": "PROCESSED",
+    "source_rows": 21522,
+    "accepted_records": 21522,
+    "rejected_records": 0,
+    "rejected_objects": 0,
+    "artifacts": [
+      {
+        "path": "curated/source=payments/ingestion_date=2026-12-30/batch_id=day09_aligned/payments.csv",
+        "sha256": "e18fabc18ca3fb40b2a16b23630ace4d90ff27977d9fa933cfc134e89bd831b4"
+      },
+      {
+        "path": "quarantine/source=payments/ingestion_date=2026-12-30/batch_id=day09_aligned/rejected.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ],
+    "replay": "SKIPPED_ALREADY_PROCESSED"
+  },
+  {
+    "source": "vehicles.csv",
+    "object_id": "raw/source=vehicles/ingestion_date=2026-12-30/batch_id=day09_aligned/vehicles.csv",
+    "sha256": "b257228b7936c19d744494ca31954697ef035fe1f3ad14d56ea764376e384a83",
+    "bytes": 13724,
+    "ingestion_date": "2026-12-30",
+    "batch_id": "day09_aligned",
+    "ingested_at": "2026-12-30T06:59:13+00:00",
+    "state": "PROCESSED",
+    "source_rows": 500,
+    "accepted_records": 500,
+    "rejected_records": 0,
+    "rejected_objects": 0,
+    "artifacts": [
+      {
+        "path": "curated/source=vehicles/ingestion_date=2026-12-30/batch_id=day09_aligned/vehicles.csv",
+        "sha256": "b257228b7936c19d744494ca31954697ef035fe1f3ad14d56ea764376e384a83"
+      },
+      {
+        "path": "quarantine/source=vehicles/ingestion_date=2026-12-30/batch_id=day09_aligned/rejected.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ],
+    "replay": "SKIPPED_ALREADY_PROCESSED"
+  },
+  {
+    "source": "drivers.csv",
+    "object_id": "raw/source=drivers/ingestion_date=2026-12-30/batch_id=day09_aligned/drivers.csv",
+    "sha256": "fbd085952998cc7c7e08ec0cae6931e0e2827715dd4362db44e2e9784afa2d6d",
+    "bytes": 23544,
+    "ingestion_date": "2026-12-30",
+    "batch_id": "day09_aligned",
+    "ingested_at": "2026-12-30T06:59:13+00:00",
+    "state": "PROCESSED",
+    "source_rows": 750,
+    "accepted_records": 750,
+    "rejected_records": 0,
+    "rejected_objects": 0,
+    "artifacts": [
+      {
+        "path": "curated/source=drivers/ingestion_date=2026-12-30/batch_id=day09_aligned/drivers.csv",
+        "sha256": "fbd085952998cc7c7e08ec0cae6931e0e2827715dd4362db44e2e9784afa2d6d"
+      },
+      {
+        "path": "quarantine/source=drivers/ingestion_date=2026-12-30/batch_id=day09_aligned/rejected.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ],
+    "replay": "SKIPPED_ALREADY_PROCESSED"
+  },
+  {
+    "source": "service_incidents.csv",
+    "object_id": "raw/source=service_incidents/ingestion_date=2026-12-30/batch_id=day09_aligned/service_incidents.csv",
+    "sha256": "6cfa078b43a13f0b6980a84b1f016583b3de1afddd2aefb0480414c4d024ec3e",
+    "bytes": 241775,
+    "ingestion_date": "2026-12-30",
+    "batch_id": "day09_aligned",
+    "ingested_at": "2026-12-30T06:59:13+00:00",
+    "state": "PROCESSED",
+    "source_rows": 3125,
+    "accepted_records": 3125,
+    "rejected_records": 0,
+    "rejected_objects": 0,
+    "artifacts": [
+      {
+        "path": "curated/source=service_incidents/ingestion_date=2026-12-30/batch_id=day09_aligned/service_incidents.csv",
+        "sha256": "6cfa078b43a13f0b6980a84b1f016583b3de1afddd2aefb0480414c4d024ec3e"
+      },
+      {
+        "path": "quarantine/source=service_incidents/ingestion_date=2026-12-30/batch_id=day09_aligned/rejected.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ],
+    "replay": "SKIPPED_ALREADY_PROCESSED"
+  },
+  {
+    "source": "gps_events.json",
+    "object_id": "raw/source=gps_events/ingestion_date=2026-12-30/batch_id=day09_aligned/gps_events.json",
+    "sha256": "ec0b1b54cbfbe167afd6e82339957ed87521d2f5837a3e89a50c256e93e2fee3",
+    "bytes": 16082343,
+    "ingestion_date": "2026-12-30",
+    "batch_id": "day09_aligned",
+    "ingested_at": "2026-12-30T06:59:16+00:00",
+    "state": "PROCESSED",
+    "source_rows": 67500,
+    "accepted_records": 67500,
+    "rejected_records": 0,
+    "rejected_objects": 0,
+    "artifacts": [
+      {
+        "path": "curated/source=gps_events/ingestion_date=2026-12-30/batch_id=day09_aligned/gps_events.json",
+        "sha256": "ec0b1b54cbfbe167afd6e82339957ed87521d2f5837a3e89a50c256e93e2fee3"
+      },
+      {
+        "path": "quarantine/source=gps_events/ingestion_date=2026-12-30/batch_id=day09_aligned/rejected.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "dead_letter/source=gps_events/ingestion_date=2026-12-30/batch_id=day09_aligned/messages.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ],
+    "replay": "SKIPPED_ALREADY_PROCESSED"
+  },
+  {
+    "source": "stream_events.json",
+    "object_id": "raw/source=stream_events/ingestion_date=2026-12-30/batch_id=day09_aligned/stream_events.json",
+    "sha256": "b287ce9fd64b1510bad8f6c510f08f4fd1d92d022ccc4fd3d24b5060a8277ea4",
+    "bytes": 84685352,
+    "ingestion_date": "2026-12-30",
+    "batch_id": "day09_aligned",
+    "ingested_at": "2026-12-30T06:59:26+00:00",
+    "state": "PROCESSED",
+    "source_rows": 210272,
+    "accepted_records": 210272,
+    "rejected_records": 0,
+    "rejected_objects": 0,
+    "artifacts": [
+      {
+        "path": "curated/source=stream_events/ingestion_date=2026-12-30/batch_id=day09_aligned/stream_events.json",
+        "sha256": "b287ce9fd64b1510bad8f6c510f08f4fd1d92d022ccc4fd3d24b5060a8277ea4"
+      },
+      {
+        "path": "quarantine/source=stream_events/ingestion_date=2026-12-30/batch_id=day09_aligned/rejected.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "dead_letter/source=stream_events/ingestion_date=2026-12-30/batch_id=day09_aligned/messages.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ],
+    "replay": "SKIPPED_ALREADY_PROCESSED"
+  }
+]

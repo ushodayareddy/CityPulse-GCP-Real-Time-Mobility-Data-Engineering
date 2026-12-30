@@ -261,3 +261,4 @@ data/quarantine/*
 
 # Generated streaming messages
 data/streaming/
+/citypulse_runtime/
