@@ -1,0 +1,54 @@
+==============================================================
+CITYPULSE - GCP REAL-TIME MOBILITY PLATFORM
+MISSION D - VEHICLE UTILISATION ANALYTICS
+==============================================================
+Observation Start : 2026-12-01 00:00:00+00:00
+Observation End   : 2026-12-08 01:05:00+00:00
+Total Vehicles    : 500
+--------------------------------------------------------------
+Vehicle ID          : VEH000001
+Completed Trips     : 50
+Available Minutes   : 10145.0
+Active Minutes      : 1296.75
+Idle Minutes        : 8848.25
+Utilisation         : 12.78%
+--------------------------------------------------------------
+Vehicle ID          : VEH000002
+Completed Trips     : 50
+Available Minutes   : 10145.0
+Active Minutes      : 1209.03
+Idle Minutes        : 8935.97
+Utilisation         : 11.92%
+--------------------------------------------------------------
+Vehicle ID          : VEH000003
+Completed Trips     : 50
+Available Minutes   : 10145.0
+Active Minutes      : 1335.88
+Idle Minutes        : 8809.12
+Utilisation         : 13.17%
+--------------------------------------------------------------
+Vehicle ID          : VEH000004
+Completed Trips     : 50
+Available Minutes   : 10145.0
+Active Minutes      : 1286.3
+Idle Minutes        : 8858.7
+Utilisation         : 12.68%
+--------------------------------------------------------------
+Vehicle ID          : VEH000005
+Completed Trips     : 50
+Available Minutes   : 10145.0
+Active Minutes      : 1298.7
+Idle Minutes        : 8846.3
+Utilisation         : 12.8%
+--------------------------------------------------------------
+Average Utilisation : 11.46%
+==============================================================
+Utilisation Range Check      : PASSED
+Active Time Validation       : PASSED
+Idle Time Validation         : PASSED
+Vehicle Uniqueness           : PASSED
+Time Reconciliation          : PASSED
+==============================================================
+ALL 5 UTILISATION CHECKS PASSED
+==============================================================
+

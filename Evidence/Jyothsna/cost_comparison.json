@@ -1,0 +1,17 @@
+{
+  "method": "actual uncompressed CSV partition file sizes; SELECT * estimate, not BigQuery measured billing",
+  "partition_key": "DATE(booking_time)",
+  "selected_date": "2026-12-01",
+  "partition_bytes": {
+    "2026-12-01": 529375,
+    "2026-12-02": 503151,
+    "2026-12-03": 514584,
+    "2026-12-04": 514683,
+    "2026-12-05": 522684,
+    "2026-12-06": 521807,
+    "2026-12-07": 522749
+  },
+  "broad_scan_bytes": 3629033,
+  "partition_filtered_bytes": 529375,
+  "estimated_reduction_pct": 85.41
+}

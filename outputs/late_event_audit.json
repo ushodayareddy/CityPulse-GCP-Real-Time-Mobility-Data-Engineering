@@ -1,0 +1,21 @@
+[
+    {
+        "event_id": "LATE_GPS_000001",
+        "event_type": "GPS",
+        "event_time": "2026-12-30T10:03:00Z",
+        "publish_time": "2026-12-30T10:12:00Z",
+        "schema_version": "1.0",
+        "payload": {
+            "trip_id": "TRIP000001",
+            "vehicle_id": "VEH000001",
+            "latitude": 17.3901,
+            "longitude": 78.4901,
+            "speed_kmph": 42,
+            "heading": 90,
+            "device_id": "DEV000001"
+        },
+        "reason": "WINDOW_LATENESS_EXCEEDED",
+        "window_start": "2026-12-30T10:00:00+00:00",
+        "window_end": "2026-12-30T10:05:00+00:00"
+    }
+]

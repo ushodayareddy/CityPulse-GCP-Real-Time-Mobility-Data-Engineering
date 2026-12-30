@@ -1,0 +1,30 @@
+============================================================
+CITYPULSE - LATE EVENT FAILURE INJECTION
+MISSION B AND D - CONTROLLED BACKFILL
+============================================================
+Original Events          : 16
+Events After Injection   : 17
+Injected Event ID        : LATE_GPS_000001
+Event Time               : 10:03:00 UTC
+Publish Time             : 10:12:00 UTC
+Window                   : 10:00 - 10:05
+Allowed Lateness         : 2 Minutes
+Acceptance Deadline      : 10:07:00 UTC
+Arrival Delay            : 9 Minutes
+------------------------------------------------------------
+Late Events Detected     : 1
+On-Time Events           : 16
+GPS Before Recovery      : 10
+GPS After Recovery       : 11
+GPS After Replay         : 11
+Window GPS Before        : 5
+Window GPS After         : 6
+------------------------------------------------------------
+Late Event Detection     : PASSED
+Controlled Backfill      : PASSED
+Historical Correction    : PASSED
+Duplicate Prevention     : PASSED
+Recovery Idempotency     : PASSED
+============================================================
+LATE EVENT RECOVERY SUCCESSFUL
+============================================================

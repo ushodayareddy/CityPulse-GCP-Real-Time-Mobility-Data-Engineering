@@ -1,0 +1,58 @@
+[
+    {
+        "alert_name": "HIGH_EVENT_LATENCY",
+        "severity": "WARNING",
+        "metric": "max_latency_seconds",
+        "observed_value": 540,
+        "threshold": 120,
+        "status": "OPEN"
+    },
+    {
+        "alert_name": "LATE_EVENTS_DETECTED",
+        "severity": "WARNING",
+        "metric": "late_events",
+        "observed_value": 1,
+        "threshold": 0,
+        "status": "OPEN"
+    },
+    {
+        "alert_name": "HIGH_MESSAGE_BACKLOG",
+        "severity": "CRITICAL",
+        "metric": "backlog",
+        "observed_value": 250,
+        "threshold": 100,
+        "status": "OPEN"
+    },
+    {
+        "alert_name": "INVALID_TRIP_LIFECYCLE",
+        "severity": "CRITICAL",
+        "metric": "invalid_lifecycle_events",
+        "observed_value": 2,
+        "threshold": 0,
+        "status": "OPEN"
+    },
+    {
+        "alert_name": "DEAD_LETTER_MESSAGES",
+        "severity": "WARNING",
+        "metric": "dead_letter_messages",
+        "observed_value": 3,
+        "threshold": 0,
+        "status": "OPEN"
+    },
+    {
+        "alert_name": "STALE_DATA",
+        "severity": "CRITICAL",
+        "metric": "freshness_seconds",
+        "observed_value": 1800,
+        "threshold": 900,
+        "status": "OPEN"
+    },
+    {
+        "alert_name": "PIPELINE_FAILURE",
+        "severity": "CRITICAL",
+        "metric": "failed_jobs",
+        "observed_value": 1,
+        "threshold": 0,
+        "status": "OPEN"
+    }
+]

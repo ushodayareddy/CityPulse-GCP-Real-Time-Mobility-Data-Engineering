@@ -1,0 +1,23 @@
+===========================================================================
+CITYPULSE - FULL TEAM PIPELINE EXECUTION SUMMARY
+===========================================================================
+Pipeline ID        : FULL_30de11e384ad
+Execution Mode     : FULL
+Total Stages       : 10
+Successful Stages  : 9
+Quality Blocked    : 1
+Failed Stages      : 0
+Skipped Stages     : 0
+Execution Duration : 115.442 seconds
+Pipeline Status    : COMPLETED_WITH_QUALITY_BLOCK
+===========================================================================
+01 | Source Verification          | SUCCESS
+02 | Batch Ingestion              | SUCCESS
+03 | Full Event Producer          | SUCCESS
+04 | Streaming Consumer           | SUCCESS
+05 | Event Time Windows           | SUCCESS
+06 | Trip Lifecycle               | SUCCESS
+07 | Vehicle Utilisation          | SUCCESS
+08 | Cloud Monitoring             | SUCCESS
+09 | Warehouse Reconciliation     | BLOCKED
+10 | Team Handoff Verification    | SUCCESS

@@ -1,0 +1,25 @@
+==============================================================
+CITYPULSE - GCP REAL-TIME MOBILITY PLATFORM
+MISSION D - VEHICLE UTILISATION ANALYTICS
+==============================================================
+Observation Start : 2026-12-30 10:00:00+00:00
+Observation End   : 2026-12-30 10:15:00+00:00
+Total Vehicles    : 1
+--------------------------------------------------------------
+Vehicle ID          : VEH000001
+Completed Trips     : 1
+Available Minutes   : 15.0
+Active Minutes      : 3.0
+Idle Minutes        : 12.0
+Utilisation         : 20.0%
+--------------------------------------------------------------
+Average Utilisation : 20.00%
+==============================================================
+Utilisation Range Check      : PASSED
+Active Time Validation       : PASSED
+Idle Time Validation         : PASSED
+Vehicle Uniqueness           : PASSED
+Time Reconciliation          : PASSED
+==============================================================
+ALL 5 UTILISATION CHECKS PASSED
+==============================================================

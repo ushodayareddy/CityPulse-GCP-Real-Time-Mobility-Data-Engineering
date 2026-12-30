@@ -1,0 +1,62 @@
+[
+  {
+    "role": "ingestion",
+    "resource": "raw",
+    "action": "create",
+    "decision": "ALLOW"
+  },
+  {
+    "role": "processing",
+    "resource": "curated",
+    "action": "read",
+    "decision": "ALLOW"
+  },
+  {
+    "role": "processing",
+    "resource": "refined",
+    "action": "update",
+    "decision": "ALLOW"
+  },
+  {
+    "role": "analytics",
+    "resource": "approved_mart",
+    "action": "read",
+    "decision": "ALLOW"
+  },
+  {
+    "role": "analytics",
+    "resource": "raw",
+    "action": "read",
+    "decision": "DENY"
+  },
+  {
+    "role": "analytics",
+    "resource": "raw",
+    "action": "update",
+    "decision": "DENY"
+  },
+  {
+    "role": "analytics",
+    "resource": "refined",
+    "action": "update",
+    "decision": "DENY"
+  },
+  {
+    "role": "analytics",
+    "resource": "approved_mart",
+    "action": "update",
+    "decision": "DENY"
+  },
+  {
+    "role": "ingestion",
+    "resource": "raw",
+    "action": "delete",
+    "decision": "DENY"
+  },
+  {
+    "role": "unknown",
+    "resource": "approved_mart",
+    "action": "read",
+    "decision": "DENY"
+  }
+]

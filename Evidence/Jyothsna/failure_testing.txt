@@ -1,0 +1,8 @@
+PROCESSED_WITH_REJECTIONS  gps_events.json          accepted=1 rejected=2
+PASS poison coordinates and speed: valid event continued; two rejected events saved to quarantine + DLQ
+SKIP gps_events.json – committed checksum matches
+PASS exact raw object replay: already processed batch skipped
+PROCESSED_WITH_REJECTIONS  gps_events.json          accepted=1 rejected=1
+PASS malformed JSON line: raw object preserved; reason-coded DLQ written; valid line continued
+PASS changed input under same batch rejected; previous raw bytes preserved
+All ingestion failure checks PASS. Team B/D/E own message replay, lifecycle, lateness & warehouse/payment drills.

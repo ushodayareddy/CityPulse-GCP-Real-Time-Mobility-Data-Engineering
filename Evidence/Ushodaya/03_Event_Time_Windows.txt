@@ -1,0 +1,29 @@
+=================================================================
+CITYPULSE - GCP REAL-TIME MOBILITY PLATFORM
+MISSION B - EVENT TIME WINDOW PROCESSING
+=================================================================
+Window Type       : Fixed Tumbling Windows
+Window Duration   : 5 Minutes
+Allowed Lateness  : 2 Minutes
+Time Zone         : UTC
+-----------------------------------------------------------------
+WINDOW            GPS     TRIP    BOOKED    PAY    AMOUNT
+-----------------------------------------------------------------
+10:00-10:05       5       2       1         0      0.00
+10:05-10:10       5       2       0         0      0.00
+10:10-10:15       0       1       0         1      450.00
+-----------------------------------------------------------------
+Total Input Events      : 16
+On-Time Events          : 16
+Late Events             : 0
+Total Windows           : 3
+Total GPS Events        : 10
+Total Trip Updates      : 5
+Total Bookings          : 1
+Total Payment Events    : 1
+Successful Payment Sum  : 450.00
+-----------------------------------------------------------------
+Event Count Validation  : PASSED
+Zone Demand Validation  : PASSED
+Window Processing       : SUCCESS
+=================================================================

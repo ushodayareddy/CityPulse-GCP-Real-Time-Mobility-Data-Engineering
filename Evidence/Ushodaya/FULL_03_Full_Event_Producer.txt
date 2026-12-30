@@ -1,0 +1,16 @@
+=================================================================
+CITYPULSE - FULL DATASET STREAMING PRODUCER
+=================================================================
+Execution Mode     : FULL
+Source             : stream_events.json
+-----------------------------------------------------------------
+Trip Status Events : 121,250
+GPS Events         : 67,500
+Payment Events     : 21,522
+-----------------------------------------------------------------
+Total Published    : 210,272
+Topic Routing      : PASSED
+Source Counts      : PASSED
+Producer Status    : SUCCESS
+=================================================================
+

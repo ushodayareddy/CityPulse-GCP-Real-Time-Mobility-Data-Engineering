@@ -1,0 +1,85 @@
+{
+    "pipeline_id": "FULL_30de11e384ad",
+    "mode": "FULL",
+    "workspace": "data/streaming/full_runs/FULL_30de11e384ad",
+    "finished_at": "2026-12-30T08:41:59.791470+00:00",
+    "total_stages": 10,
+    "successful": 9,
+    "quality_blocked": 1,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 115.442,
+    "status": "COMPLETED_WITH_QUALITY_BLOCK",
+    "stages": [
+        {
+            "stage": 1,
+            "name": "Source Verification",
+            "status": "SUCCESS",
+            "duration_seconds": 1.677,
+            "exit_code": 0
+        },
+        {
+            "stage": 2,
+            "name": "Batch Ingestion",
+            "status": "SUCCESS",
+            "duration_seconds": 5.896,
+            "exit_code": 0
+        },
+        {
+            "stage": 3,
+            "name": "Full Event Producer",
+            "status": "SUCCESS",
+            "duration_seconds": 2.148,
+            "exit_code": 0
+        },
+        {
+            "stage": 4,
+            "name": "Streaming Consumer",
+            "status": "SUCCESS",
+            "duration_seconds": 87.25,
+            "exit_code": 0
+        },
+        {
+            "stage": 5,
+            "name": "Event Time Windows",
+            "status": "SUCCESS",
+            "duration_seconds": 1.171,
+            "exit_code": 0
+        },
+        {
+            "stage": 6,
+            "name": "Trip Lifecycle",
+            "status": "SUCCESS",
+            "duration_seconds": 1.598,
+            "exit_code": 0
+        },
+        {
+            "stage": 7,
+            "name": "Vehicle Utilisation",
+            "status": "SUCCESS",
+            "duration_seconds": 8.841,
+            "exit_code": 0
+        },
+        {
+            "stage": 8,
+            "name": "Cloud Monitoring",
+            "status": "SUCCESS",
+            "duration_seconds": 2.245,
+            "exit_code": 0
+        },
+        {
+            "stage": 9,
+            "name": "Warehouse Reconciliation",
+            "status": "BLOCKED",
+            "duration_seconds": 4.204,
+            "exit_code": 2
+        },
+        {
+            "stage": 10,
+            "name": "Team Handoff Verification",
+            "status": "SUCCESS",
+            "duration_seconds": 0.403,
+            "exit_code": 0
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+PASS trips.csv                   25,000 unique keys; SHA-256 verified
+PASS vehicles.csv                   500 unique keys; SHA-256 verified
+PASS drivers.csv                    750 unique keys; SHA-256 verified
+PASS payments.csv                21,522 unique keys; SHA-256 verified
+PASS service_incidents.csv        3,125 unique keys; SHA-256 verified
+PASS gps_events.json             67,500 unique keys; SHA-256 verified
+PASS stream_events.json         210,272 unique keys; SHA-256 verified
+PASS source cross-reference checks and stream/file key equivalence
+

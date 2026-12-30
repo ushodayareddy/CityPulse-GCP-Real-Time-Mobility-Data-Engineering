@@ -1,0 +1,14 @@
+{
+  "completed_trips": 22500,
+  "cancelled_trips": 2500,
+  "completed_payment_status_counts": {
+    "PAID": 20546,
+    "UNPAID": 978,
+    "PARTIAL": 581,
+    "OVERPAID": 395
+  },
+  "completed_fares_inr": "8193932.46",
+  "successful_collections_inr": "7736870.72",
+  "net_balance_inr": "457061.74",
+  "note": "Source-derived reference; independently verify in Mission E. Completed trips only. Includes overpayments in net balance."
+}

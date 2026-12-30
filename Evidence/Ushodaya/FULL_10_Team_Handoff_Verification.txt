@@ -1,0 +1,32 @@
+PASS  All seven source checksums match the team manifest.
+Run a6bfbe41-aed4-4f23-89ea-aad93f287213 | revenue gate BLOCKED
+PASS  refined.trips                              25000
+PASS  refined.gps_events                         67500
+PASS  refined.stream_events                      210272
+PASS  refined.payments                           21522
+PASS  refined.vehicles                           500
+PASS  refined.drivers                            750
+PASS  refined.service_incidents                  3125
+PASS  Consumer envelopes with processing time    210272
+PASS  Mission D lifecycle differences            0
+PASS  COMPLETED                                  22500
+PASS  CANCELLED                                  2500
+PASS  PAID                                       20546
+PASS  UNPAID                                     978
+PASS  PARTIALLY_PAID                             581
+PASS  OVERPAID                                   395
+PASS  Completed fares (INR)                      8193932.46
+PASS  Successful collections (INR)               7736870.72
+PASS  Net outstanding balance (INR)              457061.74
+PASS  Revenue rows published by blocked run      0
+01_demand                       10,595 result rows
+02_trip_times                        6 result rows
+03_utilisation                      96 result rows
+04_cancellations                    27 result rows
+05_drivers                       5,218 result rows
+06_revenue                           0 result rows
+07_gps_freshness                     8 result rows
+08_incidents                         9 result rows
+09_imbalance                    10,595 result rows
+10_quality                           1 result rows
+

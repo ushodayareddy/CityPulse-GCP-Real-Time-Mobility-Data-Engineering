@@ -1,0 +1,29 @@
+digraph CityPulse {
+ graph [rankdir=TB, bgcolor="#F2F6FA", pad="0.28", nodesep="0.4", ranksep="0.39", labelloc=t, label="CITYPULSE  |  Real-Time Mobility Intelligence\nLocal GCP simulation & target architecture", fontsize=24, fontname="Arial Bold", fontcolor="#142A42", splines=polyline];
+ node [shape=box, style="rounded,filled", color="#ADC3D7", fillcolor="white", fontname="Arial", fontsize=13, margin=".18,.12", fontcolor="#102A43"];
+ edge [color="#58738B", arrowsize=.75, fontname="Arial", fontsize=11, fontcolor="#38536A"];
+ source [label="Seven synthetic sources\nTrips  •  GPS  •  Payments  •  Vehicles\nDrivers  •  Incidents  •  Stream envelopes",fillcolor="#DCECF9"];
+ raw [label="Mission A · Jyosthna\nCloud Storage → local immutable raw\nSource / ingestion date / batch ID",fillcolor="#E7F3FD",color="#2F7FBC"];
+ contract [label="Mission A · Jyosthna\nPython contract validation\nSHA-256, metadata & ingestion audit",fillcolor="#E7F3FD",color="#2F7FBC"];
+ curated [label="Curated accepted records",fillcolor="#E7F3FD",color="#2F7FBC"];
+ rejected [label="Quarantine & dead-letter\nReason codes / source lineage",fillcolor="#FCE8E5",color="#CB7469"];
+ stream [label="Missions B / D · Usha\nPub/Sub → local event consumer\nDataflow → event-time windows\nDedup, late events & lifecycle",fillcolor="#E5F5EF",color="#2D927D"];
+ warehouse [label="Missions C / E · Shreya\nBigQuery → DuckDB raw / refined\nMERGE & quality assertions\nPayment reconciliation gate",fillcolor="#F1ECFA",color="#7C69A8"];
+ mart [label="Mission F · Shreya\nApproved marts • SQL • Streamlit",fillcolor="#F1ECFA",color="#7C69A8"];
+ gov [label="Mission G · Jyosthna\nIAM & Secret Manager design\nLeast privilege • retention\nCost & pseudonymisation",fillcolor="#D6E8F6",color="#2F7FBC"];
+ obs [label="Usha · integration\nComposer / Logging equivalents\nOrchestration • alerts • backfill",fillcolor="#E5F5EF",color="#2D927D"];
+ source -> raw -> contract;
+ contract -> curated [label="valid"];
+ contract -> rejected [label="invalid",color="#BA5C50"];
+ {rank=same; contract; gov;}
+ {rank=same; curated; rejected;}
+ curated -> stream [label="stream"];
+ curated -> warehouse [label="batch"];
+ stream -> warehouse [label="processed"];
+ {rank=same; stream; obs;}
+ warehouse -> mart [label="critical checks pass"];
+ gov -> contract [style=dashed,arrowhead=none,constraint=false];
+ gov -> warehouse [style=dashed,arrowhead=none,constraint=false];
+ obs -> stream [style=dashed,arrowhead=none,constraint=false];
+ obs -> warehouse [style=dashed,arrowhead=none,constraint=false];
+}
