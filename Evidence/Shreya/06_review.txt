@@ -1,0 +1,67 @@
+CityPulse | PR 3 regression verification
+Isolated recovery drill and payment failure
+CityPulse | Shreya | isolated synthetic fixtures | Python 3.11.15 | DuckDB 2.0.1
+01  FAILED as injected | refined 8 trips and 6 payments | 0 published rows
+02  PUBLISHED on retry | 8 trips | 6 payments | 3 zone rows | net 800.50
+    Published run c0c36c64-eaf5-4f2f-8fa8-0c5ed4fc57c3
+03  BLOCKED | 1 duplicate | 1 orphan | source 1041.50 | target 800.50
+    Trusted amounts and published run unchanged c0c36c64-eaf5-4f2f-8fa8-0c5ed4fc57c3
+04  PUBLISHED after correction | same counts and net 800.50 | run 9df00c21-c486-4b41-bc92-66bec984e4e4
+Local dashboard database data/refined/shreya_demo.duckdb
+
+Scale test with 25,000 synthetic bookings
+refined.trips 25000
+refined.gps_events 56250
+refined.payments 18750
+refined.stream_events 190625
+01_demand 7 rows
+02_trip_times 3 rows
+03_utilisation 4 rows
+04_cancellations 6 rows
+05_drivers 12500 rows
+06_revenue 3 rows
+07_gps_freshness 2 rows
+08_incidents 3 rows
+09_imbalance 7 rows
+10_quality 1 rows
+PASS | counts verified | ten views executed | trusted total matches source payments and fares
+
+Team feed with the default strict rule. The 1,954 expected discrepancies hold publication.
+PASS  All seven source checksums match the team manifest.
+Run 58a5c69b-6359-4d25-8f98-8011a5242a4a | revenue gate BLOCKED
+PASS  refined.trips                              25000
+PASS  refined.gps_events                         67500
+PASS  refined.stream_events                      210272
+PASS  refined.payments                           21522
+PASS  refined.vehicles                           500
+PASS  refined.drivers                            750
+PASS  refined.service_incidents                  3125
+PASS  Consumer envelopes with processing time    210272
+PASS  Mission D lifecycle differences            0
+PASS  COMPLETED                                  22500
+PASS  CANCELLED                                  2500
+PASS  PAID                                       20546
+PASS  UNPAID                                     978
+PASS  PARTIALLY_PAID                             581
+PASS  OVERPAID                                   395
+PASS  Completed fares (INR)                      8193932.46
+PASS  Successful collections (INR)               7736870.72
+PASS  Net outstanding balance (INR)              457061.74
+PASS  Revenue rows published by blocked run      0
+01_demand                       10,595 result rows
+02_trip_times                        6 result rows
+03_utilisation                      96 result rows
+04_cancellations                    27 result rows
+05_drivers                       5,218 result rows
+06_revenue                           0 result rows
+07_gps_freshness                     8 result rows
+08_incidents                         9 result rows
+09_imbalance                    10,595 result rows
+10_quality                           1 result rows
+
+Separate simulation only. --allowed-mismatches 1954 was tested in an isolated database.
+The default remains zero pending team agreement. This example is specific to the verified fixture.
+Run b945db06-9a37-465b-b77e-df5d82def729 | revenue gate PUBLISHED
+PASS  Mission D lifecycle differences            0
+PASS  Trusted revenue (INR)                      7736870.72
+06_revenue                          42 result rows
