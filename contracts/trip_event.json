@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "serialization": "JSON Lines",
+  "required": ["event_id","event_type","event_time","publish_time","schema_version","payload"],
+  "types": {"event_id":"EVT + 6 digits","event_type":"string","event_time":"utc_timestamp","publish_time":"utc_timestamp","schema_version":"string","payload":"object"},
+  "supported_event_types":["TRIP_STATUS","GPS","PAYMENT"],
+  "supported_trip_statuses":["BOOKED","DRIVER_ASSIGNED","ARRIVED","STARTED","COMPLETED","CANCELLED"],
+  "trip_payload_required":["trip_id","booking_id","rider_id","driver_id","vehicle_id","pickup_zone","drop_zone","booking_channel","expected_fare","trip_status","source_sequence"],
+  "trip_payload_types":{"trip_id":"TRIP + 6 digits","booking_id":"identifier","rider_id":"RID + 6 digits","driver_id":"DRV + 6 digits","vehicle_id":"VEH + 6 digits","pickup_zone":"string","drop_zone":"string","booking_channel":"string","expected_fare":"decimal_string","trip_status":"string","source_sequence":"integer"},
+  "source_sequence_min":1,
+  "expected_fare_min":0
+}

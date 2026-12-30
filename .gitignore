@@ -258,3 +258,4 @@ data/quarantine/*
 !data/curated/.gitkeep
 !data/quarantine/.gitkeep
 
+/citypulse_runtime/

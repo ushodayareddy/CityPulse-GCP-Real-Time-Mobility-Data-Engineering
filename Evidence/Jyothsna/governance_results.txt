@@ -1,0 +1,13 @@
+PASS ingestion  create  raw             => ALLOW
+PASS processing read    curated         => ALLOW
+PASS processing update  refined         => ALLOW
+PASS analytics  read    approved_mart   => ALLOW
+PASS analytics  read    raw             => DENY
+PASS analytics  update  raw             => DENY
+PASS analytics  update  refined         => DENY
+PASS analytics  update  approved_mart   => DENY
+PASS ingestion  delete  raw             => DENY
+PASS unknown    read    approved_mart   => DENY
+Broad scan: 3,629,033 bytes
+Partition scan (2026-12-01): 529,375 bytes
+Estimated scan reduction: 85.41% (not measured BigQuery billing)
