@@ -1,0 +1,25 @@
+==============================================================
+CITYPULSE - GOOGLE CLOUD MONITORING SIMULATION
+ADVANCED EXTENSION I - OBSERVABILITY
+==============================================================
+Execution Mode : Local Historical Replay
+--------------------------------------------------------------
+Total Events                     : 210272
+Unique Events                    : 210272
+Trip Events                      : 121250
+Gps Events                       : 67500
+Payment Events                   : 21522
+Late Events                      : 0
+Max Latency Seconds              : 119.0
+Average Latency Seconds          : 61.94
+Freshness Seconds                : 51.0
+Backlog                          : 0
+Dead Letter Messages             : 0
+Invalid Lifecycle Events         : 0
+Failed Jobs                      : 0
+Reference Time                   : 2026-12-08T01:02:52+00:00
+--------------------------------------------------------------
+Total Alerts                     : 0
+Monitoring Status                : HEALTHY
+==============================================================
+

@@ -1,0 +1,27 @@
+{
+  "run_id": "a6bfbe41-aed4-4f23-89ea-aad93f287213",
+  "batch_id": "full-consumer-run",
+  "started_at": "2026-12-30 08:41:55.549287+00:00",
+  "finished_at": "2026-12-30 08:41:59.286983+00:00",
+  "status": "BLOCKED",
+  "accepted": 328669,
+  "rejected": 0,
+  "duplicates": 0,
+  "late": 0,
+  "reconciled": 20546,
+  "critical": 1954,
+  "warnings": 0,
+  "latest_event_time": "2026-12-08 01:02:01+00:00",
+  "source_rows": 328669,
+  "source_amount": "7736870.72",
+  "target_amount": "7736870.72",
+  "expected_total": "8193932.46",
+  "captured_total": "7736870.72",
+  "unpaid": 978,
+  "partial": 581,
+  "overpaid": 395,
+  "orphan": 0,
+  "duplicate_payments": 0,
+  "freshness_seconds": 1928398.286983
+}
+

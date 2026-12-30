@@ -1,0 +1,10 @@
+PROCESSED                  trips.csv                accepted=25,000 rejected=0
+PROCESSED                  payments.csv             accepted=21,522 rejected=0
+PROCESSED                  vehicles.csv             accepted=500 rejected=0
+PROCESSED                  drivers.csv              accepted=750 rejected=0
+PROCESSED                  service_incidents.csv    accepted=3,125 rejected=0
+PROCESSED                  gps_events.json          accepted=67,500 rejected=0
+PROCESSED                  stream_events.json       accepted=210,272 rejected=0
+Newly accepted 328,669 records
+Accepted 328,669 records; rejected 0 records; quarantined objects 0
+

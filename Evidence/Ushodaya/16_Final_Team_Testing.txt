@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/knikhil/Desktop/CityPulse-GCP-Real-Time-Mobility-Data-Engineering/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/knikhil/Desktop/CityPulse-GCP-Real-Time-Mobility-Data-Engineering
+plugins: anyio-4.17.0, Faker-40.83.0
+collecting ... collected 46 items
+
+tests/test_analytics.py::test_analytics PASSED                           [  2%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_deterministic PASSED [  4%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_gps_envelope PASSED [  6%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_gps_ranges 
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_gps_ranges PASSED [  8%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_gps_valid PASSED  [ 10%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_iam_boundary PASSED [ 13%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_immutable_conflict PASSED [ 15%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_ingestion_and_replay PASSED [ 17%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_invalid_types 
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_invalid_types PASSED [ 19%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_lifecycle_contract PASSED [ 21%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_malformed_file PASSED [ 23%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_missing_field PASSED [ 26%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_partition_cost PASSED [ 28%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_poison_mixed PASSED [ 30%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_tampered_curated PASSED [ 32%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_team_contract PASSED [ 34%]
+tests/test_citypulse_jyothsna.py::CityPulseTests::test_unsupported_type PASSED [ 36%]
+tests/test_dashboard.py::test_dashboard_and_revenue_gate PASSED          [ 39%]
+tests/test_trip_lifecycle.py::test_normal_lifecycle PASSED               [ 41%]
+tests/test_trip_lifecycle.py::test_out_of_order PASSED                   [ 43%]
+tests/test_trip_lifecycle.py::test_reverse_order PASSED                  [ 45%]
+tests/test_trip_lifecycle.py::test_duplicate_events PASSED               [ 47%]
+tests/test_trip_lifecycle.py::test_cancel_after_booking PASSED           [ 50%]
+tests/test_trip_lifecycle.py::test_cancel_after_assignment PASSED        [ 52%]
+tests/test_trip_lifecycle.py::test_cancel_after_arrival PASSED           [ 54%]
+tests/test_trip_lifecycle.py::test_impossible_sequence PASSED            [ 56%]
+tests/test_trip_lifecycle.py::test_stale_event_protection PASSED         [ 58%]
+tests/test_trip_lifecycle.py::test_multiple_trips PASSED                 [ 60%]
+tests/test_vehicle_utilisation.py::test_normal_utilisation PASSED        [ 63%]
+tests/test_vehicle_utilisation.py::test_duplicate_trip PASSED            [ 65%]
+tests/test_vehicle_utilisation.py::test_overlapping_trips PASSED         [ 67%]
+tests/test_vehicle_utilisation.py::test_cancelled_trip PASSED            [ 69%]
+tests/test_vehicle_utilisation.py::test_full_utilisation PASSED          [ 71%]
+tests/test_vehicle_utilisation.py::test_observation_boundary PASSED      [ 73%]
+tests/test_vehicle_utilisation.py::test_invalid_duration PASSED          [ 76%]
+tests/test_vehicle_utilisation.py::test_multiple_vehicles PASSED         [ 78%]
+tests/test_warehouse.py::test_replay_three_times_with_late_gps_and_out_of_order_status PASSED [ 80%]
+tests/test_warehouse.py::test_refined_commit_survives_failure_then_recovers PASSED [ 82%]
+tests/test_warehouse.py::test_duplicate_or_orphan_blocks_and_preserves_prior_release PASSED [ 84%]
+tests/test_warehouse.py::test_same_reference_different_id_is_never_counted_twice PASSED [ 86%]
+tests/test_warehouse.py::test_unpaid_partial_overpaid_and_configurable_gate PASSED [ 89%]
+tests/test_warehouse.py::test_processed_envelopes_are_authoritative_and_sequence_breaks_ties PASSED [ 91%]
+tests/test_warehouse.py::test_invalid_coordinates_and_json_are_traceable_and_valid_events_continue PASSED [ 93%]
+tests/test_warehouse.py::test_invalid_order_and_bad_amount_fail_closed PASSED [ 95%]
+tests/test_warehouse.py::test_incremental_stream_only_payment_and_stale_update PASSED [ 97%]
+tests/test_warehouse.py::test_contract_failure_is_audited PASSED         [100%]
+
+==================== 46 passed, 10 subtests passed in 3.91s ====================

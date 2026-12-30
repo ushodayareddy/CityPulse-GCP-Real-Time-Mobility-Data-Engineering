@@ -1,0 +1,72 @@
+==============================================================
+CITYPULSE - GCP REAL-TIME MOBILITY PLATFORM
+MISSION D - TRIP LIFECYCLE RECONSTRUCTION
+==============================================================
+Total Source Events       : 210272
+Trip Status Events        : 121250
+Unique Trips              : 25000
+Completed Trips           : 22500
+Cancelled Trips           : 2500
+Valid Transitions         : 121250
+Invalid Transitions       : 0
+--------------------------------------------------------------
+Trip ID                   : TRIP000001
+Driver ID                 : DRV000001
+Vehicle ID                : VEH000001
+Pickup Zone               : North
+Final Status              : COMPLETED
+Assignment Minutes        : 1.08
+Arrival Minutes           : 6.08
+Pickup Wait Minutes       : 7.58
+Trip Duration Minutes     : 5.0
+Lifecycle Minutes         : 12.58
+--------------------------------------------------------------
+Trip ID                   : TRIP000002
+Driver ID                 : DRV000002
+Vehicle ID                : VEH000002
+Pickup Zone               : South
+Final Status              : COMPLETED
+Assignment Minutes        : 0.35
+Arrival Minutes           : 6.35
+Pickup Wait Minutes       : 7.67
+Trip Duration Minutes     : 12.0
+Lifecycle Minutes         : 19.67
+--------------------------------------------------------------
+Trip ID                   : TRIP000003
+Driver ID                 : DRV000003
+Vehicle ID                : VEH000003
+Pickup Zone               : East
+Final Status              : COMPLETED
+Assignment Minutes        : 0.87
+Arrival Minutes           : 8.87
+Pickup Wait Minutes       : 9.4
+Trip Duration Minutes     : 22.0
+Lifecycle Minutes         : 31.4
+--------------------------------------------------------------
+Trip ID                   : TRIP000004
+Driver ID                 : DRV000004
+Vehicle ID                : VEH000004
+Pickup Zone               : West
+Final Status              : COMPLETED
+Assignment Minutes        : 0.93
+Arrival Minutes           : 9.93
+Pickup Wait Minutes       : 11.3
+Trip Duration Minutes     : 24.0
+Lifecycle Minutes         : 35.3
+--------------------------------------------------------------
+Trip ID                   : TRIP000005
+Driver ID                 : DRV000005
+Vehicle ID                : VEH000005
+Pickup Zone               : Airport
+Final Status              : COMPLETED
+Assignment Minutes        : 1.27
+Arrival Minutes           : 5.27
+Pickup Wait Minutes       : 7.02
+Trip Duration Minutes     : 41.0
+Lifecycle Minutes         : 48.02
+--------------------------------------------------------------
+Event Accounting          : PASSED
+Trip Uniqueness           : PASSED
+Lifecycle Reconstruction  : SUCCESS
+==============================================================
+
