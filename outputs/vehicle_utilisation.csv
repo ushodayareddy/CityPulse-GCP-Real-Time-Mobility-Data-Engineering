@@ -1,0 +1,2 @@
+vehicle_id,window_start,window_end,completed_trips,available_minutes,active_minutes,idle_minutes,utilisation_percentage
+VEH000001,2026-12-30T10:00:00+00:00,2026-12-30T10:15:00+00:00,1,15.0,3.0,12.0,20.0
