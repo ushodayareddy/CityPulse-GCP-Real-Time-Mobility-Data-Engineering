@@ -1,6 +1,7 @@
 # CityPulse | Shreya Thapa Magar
 
-**Day 09 · Data Warehouse and Analytics Engineer · Missions C, E and F**  
+**Day 09 · Data Warehouse and Analytics Engineer · Missions C, E and F**
+
 GitHub [@shreya4018](https://github.com/shreya4018) · [Individual branch](https://github.com/ushodayareddy/CityPulse-GCP-Real-Time-Mobility-Data-Engineering/tree/shreya-warehouse-reconciliation-analytics)
 
 ## What I built
@@ -10,6 +11,10 @@ GitHub [@shreya4018](https://github.com/shreya4018) · [Individual branch](https
 | C · Warehouse | A Python runner loads CSV, JSON Lines and consumer output into DuckDB. SQL ranks events, reconstructs trips, merges changes and records run and rejection history. | Three copies of the same 61 messages leave 61 unique events, 8 trips and 6 payments. |
 | E · Reconciliation | The payment model compares captured amounts against expected fares. It detects duplicate and orphan payments, produces a quality scorecard and protects the last trusted revenue release. | A forced stop left 8 trips, 6 payments and zero published rows. Retry produced three zone totals. An extra duplicate and orphan blocked publication. |
 | F · Analytics | Ten SQL views and a Streamlit dashboard cover demand, trip times, utilisation, cancellations, drivers, revenue, GPS, incidents, supply and quality. | The Streamlit test exercised four views and verified that a blocked run hides trusted revenue. |
+
+## Verification summary
+
+All 12 automated tests passed. I tested the dashboard with both databases. The recovery fixture showed 8 bookings and 800.50 in trusted revenue. The team run showed 25,000 bookings, 22,500 completions and an 8.5-minute mean pickup wait. Its Payments view kept the diagnostics available while the revenue gate was closed.
 
 ## Results
 
