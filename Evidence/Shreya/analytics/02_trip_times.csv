@@ -1,0 +1,4 @@
+service_zone,avg_wait_minutes,avg_duration_minutes,wait_samples,duration_samples
+Central,6.0,19.5,2,2
+Harbour,5.0,17.0,3,3
+North,6.0,20.0,1,1

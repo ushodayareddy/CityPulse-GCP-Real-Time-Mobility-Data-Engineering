@@ -1,0 +1,49 @@
+Consumer branch commit 3ea232a | Functions streaming.producer.publish_events and streaming.consumer.main
+Shreya • isolated integration test • 61 warehouse fixture events
+Producer.publish_events() → consumer.main() → warehouse.pipeline.run()
+Counter({'trip-status-topic': 37, 'gps-events-topic': 18, 'payment-events-topic': 6})
+==========================================================
+CITYPULSE - GCP REAL-TIME MOBILITY PLATFORM
+MISSION B - PUB/SUB CONSUMER SIMULATION
+==========================================================
+Messages Received      : 61
+New Events Accepted    : 61
+Trip Status Events     : 37
+GPS Events             : 18
+Payment Events         : 6
+Duplicates Skipped     : 0
+Dead Letter Messages   : 0
+Retry Attempts         : 0
+Acknowledged Messages  : 61
+Total Stored Events    : 61
+----------------------------------------------------------
+Message Accounting     : PASSED
+Consumer Execution     : SUCCESS
+==========================================================
+{
+  "run_id": "d343172b-bbed-4cd3-af7f-6c7b0b01d6d6",
+  "batch_id": "consumer-integration",
+  "started_at": "2026-12-30 06:24:08.693805+00:00",
+  "finished_at": "2026-12-30 06:24:09.207339+00:00",
+  "status": "PUBLISHED",
+  "accepted": 104,
+  "rejected": 0,
+  "duplicates": 0,
+  "late": 1,
+  "reconciled": 6,
+  "critical": 0,
+  "warnings": 1,
+  "latest_event_time": "2026-12-29 11:30:00+00:00",
+  "source_rows": 104,
+  "source_amount": "800.50",
+  "target_amount": "800.50",
+  "expected_total": "800.50",
+  "captured_total": "800.50",
+  "unpaid": 0,
+  "partial": 0,
+  "overpaid": 0,
+  "orphan": 0,
+  "duplicate_payments": 0,
+  "freshness_seconds": 68049.207339
+}
+PASS: 61 processed events, 8 trips, 6 reconciled, published amount 800.50.

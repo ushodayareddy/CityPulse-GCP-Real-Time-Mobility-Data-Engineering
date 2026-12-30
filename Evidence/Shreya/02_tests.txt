@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+collecting ... collected 12 items
+
+tests/test_warehouse.py::test_replay_three_times_with_late_gps_and_out_of_order_status PASSED [  8%]
+tests/test_warehouse.py::test_refined_commit_survives_failure_then_recovers PASSED [ 16%]
+tests/test_warehouse.py::test_duplicate_or_orphan_blocks_and_preserves_prior_release PASSED [ 25%]
+tests/test_warehouse.py::test_same_reference_different_id_is_never_counted_twice PASSED [ 33%]
+tests/test_warehouse.py::test_unpaid_partial_overpaid_and_configurable_gate PASSED [ 41%]
+tests/test_warehouse.py::test_processed_envelopes_are_authoritative_and_sequence_breaks_ties PASSED [ 50%]
+tests/test_warehouse.py::test_invalid_coordinates_and_json_are_traceable_and_valid_events_continue PASSED [ 58%]
+tests/test_warehouse.py::test_invalid_order_and_bad_amount_fail_closed PASSED [ 66%]
+tests/test_warehouse.py::test_incremental_stream_only_payment_and_stale_update PASSED [ 75%]
+tests/test_warehouse.py::test_contract_failure_is_audited PASSED         [ 83%]
+tests/test_analytics.py::test_analytics PASSED                           [ 91%]
+tests/test_dashboard.py::test_dashboard_and_revenue_gate PASSED          [100%]
+
+============================== 12 passed in 4.31s ==============================

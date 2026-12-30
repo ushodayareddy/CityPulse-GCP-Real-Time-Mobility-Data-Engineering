@@ -1,0 +1,96 @@
+CityPulse Day 09 | Shreya Thapa Magar | full team-data handoff
+Source data from jyothsna-ingestion-governance 7962c08 (data commit 71c4187).
+Streaming and lifecycle from ushodaya-streaming-lifecycle-integration e48e2b6.
+Warehouse, SQL and tests on shreya-warehouse-reconciliation-analytics 3b38daf.
+
+Isolated run against the team sources. I passed the JSON Lines from stream_events.json
+to streaming.producer.publish_events instead of calling its sample-only main.
+I ran streaming.consumer, streaming.event_windows and processing.trip_lifecycle, then
+warehouse.pipeline with --processed-events and the default zero-discrepancy policy.
+Run python -m tests.verify_team_handoff after those modules to verify the comparisons.
+The consumer and the warehouse used the same seven-file source version.
+
+PASS trips.csv                   25,000 unique keys; SHA-256 verified
+PASS vehicles.csv                   500 unique keys; SHA-256 verified
+PASS drivers.csv                    750 unique keys; SHA-256 verified
+PASS payments.csv                21,522 unique keys; SHA-256 verified
+PASS service_incidents.csv        3,125 unique keys; SHA-256 verified
+PASS gps_events.json             67,500 unique keys; SHA-256 verified
+PASS stream_events.json         210,272 unique keys; SHA-256 verified
+PASS source cross-reference checks and stream/file key equivalence
+Counter({'trip-status-topic': 121250, 'gps-events-topic': 67500, 'payment-events-topic': 21522})
+==========================================================
+CITYPULSE - GCP REAL-TIME MOBILITY PLATFORM
+MISSION B - PUB/SUB CONSUMER SIMULATION
+==========================================================
+Messages Received      : 210272
+New Events Accepted    : 210272
+Trip Status Events     : 121250
+GPS Events             : 67500
+Payment Events         : 21522
+Duplicates Skipped     : 0
+Dead Letter Messages   : 0
+Retry Attempts         : 0
+Acknowledged Messages  : 210272
+Total Stored Events    : 210272
+----------------------------------------------------------
+Message Accounting     : PASSED
+Consumer Execution     : SUCCESS
+==========================================================
+{
+  "run_id": "cdaceb9c-181a-4682-8918-2d1357875d8c",
+  "batch_id": "full-consumer-run",
+  "started_at": "2026-12-30 07:11:10.691534+00:00",
+  "finished_at": "2026-12-30 07:11:14.802183+00:00",
+  "status": "BLOCKED",
+  "accepted": 328669,
+  "rejected": 0,
+  "duplicates": 0,
+  "late": 0,
+  "reconciled": 20546,
+  "critical": 1954,
+  "warnings": 0,
+  "latest_event_time": "2026-12-08 01:02:01+00:00",
+  "source_rows": 328669,
+  "source_amount": "7736870.72",
+  "target_amount": "7736870.72",
+  "expected_total": "8193932.46",
+  "captured_total": "7736870.72",
+  "unpaid": 978,
+  "partial": 581,
+  "overpaid": 395,
+  "orphan": 0,
+  "duplicate_payments": 0,
+  "freshness_seconds": 1922953.802183
+}
+PASS  All seven source checksums match the team manifest.
+Run cdaceb9c-181a-4682-8918-2d1357875d8c | revenue gate BLOCKED
+PASS  refined.trips                              25000
+PASS  refined.gps_events                         67500
+PASS  refined.stream_events                      210272
+PASS  refined.payments                           21522
+PASS  refined.vehicles                           500
+PASS  refined.drivers                            750
+PASS  refined.service_incidents                  3125
+PASS  Consumer envelopes with processing time    210272
+PASS  Mission D lifecycle differences            0
+PASS  COMPLETED                                  22500
+PASS  CANCELLED                                  2500
+PASS  PAID                                       20546
+PASS  UNPAID                                     978
+PASS  PARTIALLY_PAID                             581
+PASS  OVERPAID                                   395
+PASS  Completed fares (INR)                      8193932.46
+PASS  Successful collections (INR)               7736870.72
+PASS  Net outstanding balance (INR)              457061.74
+PASS  Revenue rows published by blocked run      0
+01_demand                       10,595 result rows
+02_trip_times                        6 result rows
+03_utilisation                      96 result rows
+04_cancellations                    27 result rows
+05_drivers                       5,218 result rows
+06_revenue                           0 result rows
+07_gps_freshness                     8 result rows
+08_incidents                         9 result rows
+09_imbalance                    10,595 result rows
+10_quality                           1 result rows

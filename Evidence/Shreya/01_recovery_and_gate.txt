@@ -1,0 +1,8 @@
+CityPulse | Shreya | isolated synthetic fixtures | Python 3.11.15 | DuckDB 2.0.1
+01  FAILED as injected | refined 8 trips and 6 payments | 0 published rows
+02  PUBLISHED on retry | 8 trips | 6 payments | 3 zone rows | net 800.50
+    Published run c9299930-9096-4d38-9850-5a67074791ab
+03  BLOCKED | 1 duplicate | 1 orphan | source 1041.50 | target 800.50
+    Trusted amounts and published run unchanged c9299930-9096-4d38-9850-5a67074791ab
+04  PUBLISHED after correction | same counts and net 800.50 | run 0b28e8f3-89fb-4bbd-9bda-53335f15cad3
+Local dashboard database data/refined/shreya_demo.duckdb

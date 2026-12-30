@@ -1,0 +1,5 @@
+day,vehicle_type,service_zone,fleet_size,busy_minutes,vehicle_hours,observation_minutes,utilisation_pct
+2026-12-29,SUV,North,1,24.0,0.4,95.0,25.263
+2026-12-29,Sedan,Central,1,38.0,0.63,95.0,40.0
+2026-12-29,Sedan,Harbour,1,15.0,0.25,95.0,15.789
+2026-12-29,Van,North,1,33.0,0.55,95.0,34.737
