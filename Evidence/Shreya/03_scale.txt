@@ -1,0 +1,43 @@
+CityPulse | Shreya | isolated synthetic fixtures | Python 3.11.15 | DuckDB 2.0.1
+{
+  "run_id": "61b80c86-67b9-42c3-8eb7-16b6a95bd806",
+  "batch_id": "scale-25000",
+  "started_at": "2026-12-30 06:26:00.735057+00:00",
+  "finished_at": "2026-12-30 06:26:03.993235+00:00",
+  "status": "PUBLISHED",
+  "accepted": 325000,
+  "rejected": 0,
+  "duplicates": 0,
+  "late": 3125,
+  "reconciled": 18750,
+  "critical": 0,
+  "warnings": 3125,
+  "latest_event_time": "2026-12-29 11:30:00+00:00",
+  "source_rows": 325000,
+  "source_amount": "2501562.50",
+  "target_amount": "2501562.50",
+  "expected_total": "2501562.50",
+  "captured_total": "2501562.50",
+  "unpaid": 0,
+  "partial": 0,
+  "overpaid": 0,
+  "orphan": 0,
+  "duplicate_payments": 0,
+  "freshness_seconds": 68163.993235
+}
+Warehouse runtime seconds (fixture creation excluded) 3.29
+refined.trips 25000
+refined.gps_events 56250
+refined.payments 18750
+refined.stream_events 190625
+01_demand 7 rows
+02_trip_times 3 rows
+03_utilisation 4 rows
+04_cancellations 6 rows
+05_drivers 12500 rows
+06_revenue 3 rows
+07_gps_freshness 2 rows
+08_incidents 3 rows
+09_imbalance 7 rows
+10_quality 1 rows
+PASS | counts verified | ten views executed | trusted total matches source payments and fares
