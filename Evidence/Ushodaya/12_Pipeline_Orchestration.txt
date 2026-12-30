@@ -1,0 +1,22 @@
+CITYPULSE - PIPELINE ORCHESTRATION
+
+01 | PubSub Producer            | SUCCESS    | 0.031 sec
+02 | PubSub Consumer            | SUCCESS    | 0.0552 sec
+03 | Event Time Windows         | SUCCESS    | 0.0396 sec
+04 | Trip Lifecycle             | SUCCESS    | 0.032 sec
+05 | Vehicle Utilisation        | SUCCESS    | 1.3085 sec
+06 | Cloud Monitoring           | SUCCESS    | 0.0328 sec
+07 | Automated Testing          | SUCCESS    | 0.7745 sec
+
+========================================================================
+CITYPULSE - PIPELINE EXECUTION SUMMARY
+========================================================================
+Pipeline ID        : PIPE_d80cc7f9ccbc
+Execution Mode     : SAMPLE
+Total Stages       : 7
+Successful Stages  : 7
+Failed Stages      : 0
+Skipped Stages     : 0
+Execution Duration : 2.2813 seconds
+Pipeline Status    : SUCCESS
+========================================================================
