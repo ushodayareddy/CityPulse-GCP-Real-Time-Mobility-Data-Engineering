@@ -10,7 +10,7 @@ Supply the seven agreed files in `data/source/`. The pipeline accepts JSON Lines
 python -m warehouse.pipeline --batch-id citypulse-001 \
   --processed-events data/streaming/processed/processed_events.jsonl \
   --resolution-unit timestamp
-python -m streamlit run dashboard/app.py
+python -m streamlit run dashboard/app.py --server.address 127.0.0.1
 ```
 
 The team contract uses ISO UTC resolution timestamps, the default. Leave resolution_time empty for unresolved incidents. Pass `--resolution-unit minutes` or `seconds` if the generator supplies a duration. Default database is `data/refined/citypulse.duckdb`. Override via `--db` and point Streamlit at the same file using `CITYPULSE_DB`. Use one writer at a time. Repeat a run on the same database to replay or add a batch. A new run ID records every attempt. If a CLI run exits with code 2, review the blocked scorecard before retrying. Technical failures exit nonzero and have a FAILED audit record.
@@ -47,9 +47,21 @@ Scripts in `sql/warehouse` are executed in numeric order. The runner ranks rows 
 
 The partition and cluster columns describe the BigQuery design. DuckDB runs locally without BigQuery's physical layout or billing model. Date predicates restrict business-day scans in BigQuery. Zone and vehicle keys group common filters, while trip and transaction keys help selective investigations. For production, persist the audit start date on source totals and materialise high-use daily aggregates. The local model merges facts by key and recalculates lifecycle and reconciliation across stored history so a late correction can revise a prior day. It does not delete missing source keys.
 
+## Local safety and retention
+
+Use a dedicated warehouse directory. On macOS and Linux the runner restricts the directory to its owner (0700) and database to owner read/write (0600). The writer retries short read locks for up to 1.5 seconds. A failed connection is recorded in a private adjacent .failures.log file when SQL audit tables are unavailable.
+
+Streamlit checks for a loopback bind before opening the database. Run only on a trusted single-user machine. Do not expose this demo through a proxy or tunnel. Shared hosting would require identity and access controls.
+
+MERGE statements live in fixed SQL files. Only ten named analytics queries are registered through DuckDB's view API. Each must be one SELECT. Keep the checked-out SQL directory trusted. External file access is disabled during refinement.
+
+The local simulation keeps raw payloads for the latest 30 attempts by default. Set `--retain-raw-runs N` to change this window. Archive before replaying if older payloads are required. Audit summaries and rejection reasons remain. Valid unmatched payments are kept separately for retry when their booking arrives. A supplied empty consumer file cannot replace a populated raw stream.
+
+Repeated successful payment IDs in distinct stream events within a batch block revenue. A pending-to-success update is allowed. Conflicting bookings are withheld and block publication. On equal timestamps the CSV payment retains precedence across batches.
+
 ## Quality and recovery rules
 
-- A CSV header failure aborts the load. Raw JSON Lines retain malformed text. A run, source and row number join a rejection to its original record. Source totals distinguish accepted rows, invalid rows and repeated IDs. Raw arrivals include every attempt, so do not sum them as business facts.
+- A CSV header failure aborts the load. Raw JSON Lines retain malformed text. A run, source and row number join a rejection to its original record. Source totals distinguish accepted rows, invalid rows and repeated IDs. Raw arrivals include replays in the retention window. Do not sum them as business facts.
 - Use UTC. Stream schema version must be the string `1.0`. Order status by event time, payload source sequence, then event ID. Late means publication strictly after the five-minute window end plus 120 seconds, configurable with `--lateness-seconds`. The warehouse retains late history. Missing GPS publish times stay unknown. A missing processing time falls back to warehouse ingestion.
 - Invalid identifiers, amounts or timestamps for trips and payments are critical. Invalid status transitions flag the trip and block publication. Invalid GPS coordinates or speed outside 0–250 km/h, malformed JSON, duplicate transport messages and late events are warnings. Repeated transport IDs cannot multiply business totals.
 - CSV and stream observations of one payment ID are merged. Prefer the newest payment time, using the CSV at an exact tie. A stream payment without payment_time uses event_time. The default captured status is SUCCESS, matching the streaming example. Repeat `--captured-status` to specify another set. Noncaptured amounts do not fund revenue. The measure sums unique captured amounts and makes no deduction for fees or refunds absent from the contract.
