@@ -1,0 +1,4 @@
+day,service_zone,paid_trips,unpaid_trips,partial_trips,overpaid_trips,expected_fare,net_revenue
+2026-12-29,Central,2,0,0,0,279.75,279.75
+2026-12-29,Harbour,3,0,0,0,380.75,380.75
+2026-12-29,North,1,0,0,0,140.00,140.00

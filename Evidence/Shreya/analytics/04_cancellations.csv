@@ -1,0 +1,7 @@
+booking_channel,service_zone,cancellation_stage,bookings,cancellations,cancellation_rate_pct
+App,Central,ARRIVED,2,1,50.0
+App,Harbour,,1,0,0.0
+App,North,,1,0,0.0
+Web,Central,,1,0,0.0
+Web,Harbour,,2,0,0.0
+Web,North,DRIVER_ASSIGNED,1,1,100.0
